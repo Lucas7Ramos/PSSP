@@ -37,6 +37,8 @@
 .t1-legenda { display: flex; align-items: center; gap: 32px; margin-top: 14px; }
 .t1-legenda .legenda { flex: none; flex-wrap: nowrap; white-space: nowrap; }
 .t1-legenda p { margin: 0; }
+/* Link do Colab no rodapé da capa: mesma cor cinza do rodapé, só sublinhado. */
+.t1-colab a { color: inherit; }
 .t1-pergunta { margin: 26px 0 0; font-size: var(--fs-numero); font-weight: 700; }
 
 /* ============================ TELA 2 ============================ */

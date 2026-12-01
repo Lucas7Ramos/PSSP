@@ -45,6 +45,12 @@ PSSP.telas.tela1 = {
       </div>
 
       <p class="t1-pergunta">Só pela sequência, dá para prever as cores?</p>
+
+      <!-- Rodapé pequeno da capa: link para o notebook do Colab (treino da rede). -->
+      <p class="fonte t1-colab">Notebook no Colab:
+        <a class="mono" href="https://colab.research.google.com/drive/1KxA-g6Yb3V-1YHMY7DY5itxBTEw_1-CM#scrollTo=0ac12d03"
+           target="_blank" rel="noopener">colab.research.google.com/drive/1KxA-g6Yb3V-1YHMY7DY5itxBTEw_1-CM</a>
+      </p>
     `;
   },
 };

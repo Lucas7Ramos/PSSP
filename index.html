@@ -236,6 +236,8 @@ input[type="range"] {
 .t1-legenda { display: flex; align-items: center; gap: 32px; margin-top: 14px; }
 .t1-legenda .legenda { flex: none; flex-wrap: nowrap; white-space: nowrap; }
 .t1-legenda p { margin: 0; }
+/* Link do Colab no rodapé da capa: mesma cor cinza do rodapé, só sublinhado. */
+.t1-colab a { color: inherit; }
 .t1-pergunta { margin: 26px 0 0; font-size: var(--fs-numero); font-weight: 700; }
 
 /* ============================ TELA 2 ============================ */
@@ -1155,6 +1157,12 @@ PSSP.telas.tela1 = {
       </div>
 
       <p class="t1-pergunta">Só pela sequência, dá para prever as cores?</p>
+
+      <!-- Rodapé pequeno da capa: link para o notebook do Colab (treino da rede). -->
+      <p class="fonte t1-colab">Notebook no Colab:
+        <a class="mono" href="https://colab.research.google.com/drive/1KxA-g6Yb3V-1YHMY7DY5itxBTEw_1-CM#scrollTo=0ac12d03"
+           target="_blank" rel="noopener">colab.research.google.com/drive/1KxA-g6Yb3V-1YHMY7DY5itxBTEw_1-CM</a>
+      </p>
     `;
   },
 };
