@@ -1,0 +1,378 @@
+/* =====================================================================
+   telas.css — layout de cada tela (posição, largura, espaçamento).
+   Cores e tamanhos de letra NÃO ficam aqui: só var(--...) do base.css.
+   Prefixos: .t1- (tela 1), .t2- (tela 2) ... .t5- (tela 5).
+   ===================================================================== */
+
+/* ============================ TELA 1 ============================ */
+.t1-capa { margin-top: 14px; }
+.t1-sigla { margin: 0 0 10px; color: var(--texto-sec); }
+.t1-titulo {
+  margin: 0;
+  max-width: 1000px;
+  font-size: var(--fs-capa);
+  line-height: 1.3; /* espaço para o "ç" e o "p" não passarem da linha */
+}
+.t1-autor { margin: 18px 0 2px; font-size: var(--fs-medio); font-weight: 700; }
+.t1-capa .secundario { margin: 0; }
+
+.t1-bloco { margin-top: 30px; }
+.t1-rotulo { margin: 0 0 12px; }
+.t1-seq {
+  display: grid;
+  grid-template-columns: repeat(30, 1fr);
+  gap: 4px;
+}
+.t1-res {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  font-size: var(--fs-seq);
+  font-weight: 700;
+}
+
+/* Legenda H/E/C numa linha só (não quebra); o texto ao lado ocupa o resto. */
+.t1-legenda { display: flex; align-items: center; gap: 32px; margin-top: 14px; }
+.t1-legenda .legenda { flex: none; flex-wrap: nowrap; white-space: nowrap; }
+.t1-legenda p { margin: 0; }
+.t1-pergunta { margin: 26px 0 0; font-size: var(--fs-numero); font-weight: 700; }
+
+/* ============================ TELA 2 ============================ */
+.t2-numeros { display: flex; align-items: baseline; gap: 48px; margin: 12px 0 14px; }
+.t2-grande { margin-right: 6px; font-size: var(--fs-numero); font-weight: 700; }
+.t2-origem { margin-left: auto; text-align: right; }
+
+.t2-linhas {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  align-items: center;
+  row-gap: 6px;
+}
+.t2-rotulo { font-weight: 700; color: var(--texto-sec); }
+.t2-linha { display: grid; grid-template-columns: repeat(30, 1fr); gap: 3px; }
+.t2-cel {
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  font-size: var(--fs-medio);
+  font-weight: 700;
+}
+.t2-neutra { background: var(--dentro); }
+
+.t2-regras { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; margin-top: 14px; }
+.t2-regra { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; }
+.t2-nota { margin: 8px 0 0; }
+
+.t2-baixo { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 14px; }
+.t2-barra { display: flex; gap: 2px; height: 48px; border-radius: 8px; overflow: hidden; }
+.t2-barra > span {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.t2-legenda { margin-top: 10px; }
+.t2-treino { background: var(--dentro); color: var(--texto); }
+.t2-teste { background: var(--texto-sec); color: var(--painel); }
+.t2-detalhe { margin: 10px 0 0; }
+
+/* ============================ TELA 3 ============================ */
+.t3-topo { display: flex; align-items: center; justify-content: space-between; }
+.t3-escolha { display: flex; align-items: center; gap: 10px; }
+.t3-sub { margin: 4px 0 10px; }
+
+/* Faixa: [← anterior] [ 27 resíduos, com a janela de 13 no meio ] [próximo →] */
+.t3-linha-faixa { display: flex; align-items: center; gap: 12px; }
+.t3-linha-faixa button { flex: none; width: 140px; }
+button:disabled { opacity: 0.45; cursor: default; }
+.t3-faixa { flex: 1; display: flex; justify-content: center; gap: 2px; }
+.t3-janela {
+  display: flex;
+  gap: 2px;
+  margin: 0 4px;
+  border-radius: 6px;
+  outline: var(--linha) solid var(--texto-sec);
+  outline-offset: 3px;
+}
+.t3-cel {
+  width: 30px;
+  height: 52px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 4px;
+  border-radius: 5px;
+  font-size: var(--fs-seq);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.t3-cel.fora { color: var(--fora); }
+.t3-cel.dentro { background: var(--dentro); }
+.t3-cel.central { background: var(--central-fundo); color: var(--central-letra); }
+.t3-cor { width: 100%; height: 8px; border-radius: 0 0 5px 5px; } /* cor da estrutura real */
+.t3-controle { display: block; width: 100%; height: 32px; margin: 4px 0 6px; }
+
+.t3-meio {
+  display: grid;
+  grid-template-columns: 376px 1fr 356px;
+  gap: 16px;
+  height: 432px;
+}
+
+/* Grade one-hot: 1 coluna de rótulos + 13 colunas (posições); 1 linha de topo + 21 linhas. */
+.t3-grade {
+  display: grid;
+  grid-template-columns: 24px repeat(13, 22px);
+  grid-template-rows: 26px;
+  grid-auto-rows: 14px;
+  gap: 2px;
+  justify-content: center;
+}
+.t3-g-topo {
+  border-radius: 4px;
+  font-size: var(--fs-texto);
+  font-weight: 700;
+  line-height: 26px;
+  text-align: center;
+}
+.t3-g-topo.central { background: var(--central-fundo); color: var(--central-letra); }
+.t3-g-rotulo {
+  font-size: var(--fs-grade); /* o único texto de 13 px do site */
+  line-height: 14px;
+  text-align: center;
+  color: var(--texto-sec);
+}
+.t3-g-cel { background: var(--dentro); border-radius: 2px; }
+.t3-g-cel.aceso { background: var(--texto); }
+
+/* Desenho da rede (SVG). */
+.t3-rede { display: block; margin: 0 auto; }
+.t3-r-linhas line { stroke: var(--borda); stroke-width: 0.6; stroke-opacity: 0.5; }
+.t3-r-ent { fill: var(--dentro); stroke: var(--borda); stroke-width: 1; }
+.t3-r-ent.central { fill: var(--central-fundo); }
+.t3-r-letra {
+  fill: var(--texto);
+  font-family: var(--fonte-mono);
+  font-size: var(--fs-texto);
+  font-weight: 700;
+  text-anchor: middle;
+}
+.t3-r-letra.central { fill: var(--central-letra); }
+/* Neurônio escondido: quanto maior a ativação (0 a 1), mais aceso. */
+.t3-r-esc { fill: var(--texto); fill-opacity: var(--ativacao, 0); stroke: var(--texto-sec); stroke-width: 0.8; }
+.t3-r-sai { fill: var(--painel); stroke: var(--borda); stroke-width: 2; }
+.t3-r-sai.aceso { stroke: var(--texto); stroke-width: 3; }
+.t3-r-sai.aceso.est-H { fill: var(--cor-h); }
+.t3-r-sai.aceso.est-E { fill: var(--cor-e); }
+.t3-r-sai.aceso.est-C { fill: var(--cor-c); }
+.t3-r-rotulo {
+  fill: var(--texto-sec);
+  font-family: var(--fonte-mono);
+  font-size: var(--fs-painel);
+  font-weight: 700;
+  text-anchor: middle;
+}
+.t3-r-rotulo.sobre-H { fill: var(--sobre-h); }
+.t3-r-rotulo.sobre-E { fill: var(--sobre-e); }
+.t3-r-rotulo.sobre-C { fill: var(--sobre-c); }
+.t3-r-texto { fill: var(--texto); font-size: var(--fs-texto); font-weight: 700; text-anchor: middle; }
+.t3-r-texto.secundario { fill: var(--texto-sec); font-weight: 400; }
+
+/* Painel do resíduo do meio. */
+.t3-res-topo { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; }
+.t3-letra {
+  width: 92px;
+  height: 92px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--raio);
+  background: var(--central-fundo);
+  color: var(--central-letra);
+  font-size: var(--fs-letra-meio);
+  font-weight: 700;
+  line-height: 1;
+}
+.t3-posicao { margin-bottom: 8px; }
+.t3-veredito { display: inline-block; padding: 4px 12px; border-radius: 6px; font-weight: 700; }
+.t3-comparacao { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.t3-probs-titulo { margin-bottom: 2px; }
+.t3-prob {
+  display: grid;
+  grid-template-columns: 34px 1fr 78px;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+.t3-trilho { height: 22px; border-radius: 4px; background: var(--dentro); overflow: hidden; }
+.t3-barra { display: block; height: 100%; }
+.t3-valor { text-align: right; font-weight: 700; }
+
+/* ============================ TELA 4 ============================ */
+.t4-sub { margin-left: 12px; font-size: var(--fs-medio); font-weight: 400; }
+
+/* Passo 1: três colunas, cada uma com painéis empilhados. */
+.t4-colunas {
+  display: grid;
+  grid-template-columns: 340px 1fr 390px;
+  gap: 16px;
+  align-items: start;
+  margin-top: 14px;
+}
+.t4-coluna { display: flex; flex-direction: column; gap: 16px; }
+.t4-q3 { margin: 2px 0 6px; font-size: var(--fs-destaque); font-weight: 700; line-height: 1.3; }
+
+/* Barra de 0 a 100% e, numa coluna fixa à direita, o número. */
+.t4-barra-linha {
+  display: grid;
+  grid-template-columns: 1fr 70px;
+  align-items: center;
+  gap: 10px;
+}
+.t4-trilho { display: block; height: 22px; border-radius: 4px; background: var(--dentro); }
+.t4-preenche { display: block; height: 100%; border-radius: 4px; }
+.t4-cinza { background: var(--fora); }
+.t4-forte { background: var(--texto); }
+.t4-valor { text-align: right; font-weight: 700; white-space: nowrap; }
+.t4-item { margin-bottom: 12px; }
+.t4-item > div { margin-bottom: 4px; }
+.t4-classe {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+/* Matriz de confusão: 1 coluna de rótulos + 3 colunas (previsto H, E, C). */
+.t4-matriz {
+  display: grid;
+  grid-template-columns: 44px repeat(3, 1fr);
+  grid-auto-rows: 44px;
+  gap: 4px;
+  margin-top: 8px;
+}
+.t4-m-topo, .t4-m-rotulo { display: flex; align-items: center; justify-content: center; }
+.t4-m-cel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: var(--dentro);
+  font-size: var(--fs-painel);
+  font-weight: 700;
+}
+.t4-m-cel.acerto { background: var(--acerto-fundo); color: var(--acerto-texto); }
+.t4-m-cel.linha-e { box-shadow: inset 0 0 0 3px var(--cor-e); } /* destaca a linha da folha */
+.t4-nota { margin-top: 10px; }
+.t4-lista { margin: 0; padding-left: 20px; }
+.t4-lista li { margin-bottom: 4px; }
+
+/* Passo 2: demo. */
+.t4-barra-demo { display: flex; align-items: center; gap: 28px; margin-top: 12px; }
+.t4-escolha { display: flex; align-items: center; gap: 10px; }
+.t4-barra-demo .legenda { margin-left: auto; gap: 16px; }
+.t4-amostra-erro { display: inline-block; width: 26px; height: 8px; border-radius: 2px; background: var(--erro-texto); }
+
+.t4-blocos { margin-top: 14px; height: 420px; }
+.t4-bloco {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  align-items: center;
+  row-gap: 3px;
+  margin-bottom: 12px;
+}
+.t4-rot { font-family: var(--fonte-texto); color: var(--texto-sec); }
+.t4-linha { display: flex; gap: 1px; }
+.t4-linha > span {
+  width: 20px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 2px;
+  font-size: var(--fs-texto);
+  font-weight: 700;
+}
+.t4-marcas > span { height: 8px; }
+.t4-marca { background: var(--erro-texto); }
+
+.t4-paginas { display: flex; align-items: center; gap: 16px; }
+.t4-paginas.so-uma { visibility: hidden; } /* proteína cabe numa página só */
+
+/* ============================ TELA 5 ============================ */
+.t5-regua { margin-top: 14px; }
+.t5-trilho { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); }
+/* a linha da régua passa pelo centro das bolinhas: vai do meio da 1ª coluna
+   ao meio da 5ª (meia coluna = 1/5 ÷ 2 = 10% de cada lado) */
+.t5-trilho::before {
+  content: "";
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 11px;
+  height: 3px;
+  background: var(--borda);
+}
+.t5-parada { position: relative; padding: 0 8px; text-align: center; }
+.t5-ponto {
+  display: block;
+  width: 26px;
+  height: 26px;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+  border: 3px solid var(--texto-sec);
+  background: var(--painel);
+}
+.t5-ponto-este { border-color: var(--central-fundo); background: var(--central-fundo); }
+.t5-nome { font-size: var(--fs-painel); font-weight: 700; }
+/* descrição com altura de 2 linhas em todas as paradas: os Q3 ficam alinhados */
+.t5-como { min-height: 2.7em; }
+.t5-q3 { min-height: 60px; font-size: var(--fs-numero); font-weight: 700; }
+.t5-este {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 6px;
+  background: var(--central-fundo);
+  color: var(--central-letra);
+  font-weight: 700;
+}
+
+.t5-limites { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 14px; }
+.t5-limite { display: flex; align-items: center; gap: 20px; }
+.t5-limite-numero { flex: none; font-size: var(--fs-numero); font-weight: 700; }
+
+.t5-fim { display: grid; grid-template-columns: 1fr 1.4fr; gap: 16px; margin-top: 14px; }
+.t5-lista { margin: 0; padding-left: 22px; }
+.t5-lista li { margin-bottom: 4px; }
+.t5-texto { margin: 0 0 6px; }
+
+/* Vista 2: referências em destaque (cartões, letra maior) ... */
+.t5-refs {
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.t5-refs li {
+  padding: 16px 22px;
+  background: var(--painel);
+  border: var(--linha) solid var(--borda);
+  border-radius: var(--raio);
+  font-size: var(--fs-medio);
+  line-height: 1.4;
+}
+/* ... e a declaração de IA embaixo, separada por uma linha, menor e mais apagada. */
+.t5-ia { margin-top: 34px; padding-top: 16px; border-top: var(--linha) solid var(--borda); }
+.t5-ia .titulo-painel { margin-bottom: 6px; }
+.t5-ia p { margin: 0; }

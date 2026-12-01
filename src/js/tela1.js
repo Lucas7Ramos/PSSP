@@ -1,0 +1,50 @@
+// =====================================================================
+// tela1.js — Tela 1: O problema. Aparece inteira, de uma vez:
+//   - título, nome, disciplina e professora;
+//   - as 60 primeiras letras da 1chd, coloridas pela estrutura real (H, E, C);
+//   - a legenda e a pergunta.
+// =====================================================================
+PSSP.telas.tela1 = {
+  passos: 1,
+
+  montar: function (secao) {
+    const ex = DADOS.exemplos[0]; // a 1chd-1-AS, primeira proteína do JSON
+    const N = 60;                 // quantas letras mostrar
+
+    // Uma <span> por resíduo. A letra é o aminoácido; a classe est-H / est-E / est-C
+    // pinta o quadradinho com a cor da estrutura real daquele resíduo (base.css).
+    let letras = "";
+    for (let i = 0; i < N; i++) {
+      letras += `<span class="t1-res est-${ex.real[i]}">${ex.seq[i]}</span>`;
+    }
+
+    secao.innerHTML = `
+      <div class="t1-capa">
+        <p class="t1-sigla mono">PSSP · Biologia Computacional · VA2 2026-2</p>
+        <h1 class="t1-titulo">Predição de estrutura secundária de proteínas com rede neural</h1>
+        <p class="t1-autor">Lucas Cavalcanti</p>
+        <p class="secundario">DC/UFRPE · Prof. Jeane Melo</p>
+      </div>
+
+      <div class="t1-bloco">
+        <p class="t1-rotulo">
+          Sequência de aminoácidos da proteína <span class="mono">${PSSP.nomeCurto(ex.nome)}</span>
+          (${N} primeiros resíduos, de ${ex.seq.length})<br>
+          <span class="secundario">Sequências conhecidas se multiplicam; determinar a estrutura por raios X é demorado (Qian &amp; Sejnowski, 1988).</span>
+        </p>
+        <div class="t1-seq mono">${letras}</div>
+        <div class="t1-legenda">
+          <div class="legenda">
+            <span class="legenda-item"><span class="chip est-H">H</span> hélice</span>
+            <span class="legenda-item"><span class="chip est-E">E</span> folha-beta</span>
+            <span class="legenda-item"><span class="chip est-C">C</span> coil</span>
+          </div>
+          <p class="secundario">Cor = estrutura secundária real de cada resíduo,
+            uma etapa intermediária para prever a estrutura 3D (Ismi et al., 2022).</p>
+        </div>
+      </div>
+
+      <p class="t1-pergunta">Só pela sequência, dá para prever as cores?</p>
+    `;
+  },
+};

@@ -1,0 +1,187 @@
+/* =====================================================================
+   base.css — o "dicionário visual" do site.
+   TODAS as cores e TODOS os tamanhos de letra ficam aqui, como variáveis
+   CSS (--nome). O resto do site só usa var(--nome).
+   O site tem um tema só, o escuro: mudar uma cor aqui muda em todas as telas.
+   ===================================================================== */
+
+/* ---------- 1. Cores (tema escuro, "Laboratório escuro") ---------- */
+body {
+  --fundo: #0B1220;
+  --painel: #121A2B;
+  --borda: #3B4C6B;          /* borda dos painéis (2 px) */
+  --texto: #F1F5FB;
+  --texto-sec: #B4C2D6;      /* texto secundário */
+  --fora: #8796B0;           /* resíduo fora da janela */
+  --dentro: #22314F;         /* célula dentro da janela */
+  --central-fundo: #F1F5FB;  /* célula do resíduo central */
+  --central-letra: #0B1220;
+
+  --cor-h: #F59E0B;  --sobre-h: #0B1220;   /* hélice H (texto escuro em cima) */
+  --cor-e: #3B82F6;  --sobre-e: #FFFFFF;   /* folha E (texto branco) */
+  --cor-c: #CBD5E1;  --sobre-c: #0B1220;   /* coil C (texto escuro) */
+
+  --acerto-fundo: #12301F;  --acerto-texto: #86EFB5;
+  --erro-fundo: #3A1616;    --erro-texto: #FCA5A5;
+}
+
+/* ---------- 2. Fontes e tamanhos ----------
+   Mínimos para projetor (seção 5 do plano): texto 18 px, título de
+   painel 20 px, título da tela 34 px, destaque 80 px, fontes 15 px;
+   só a legenda das 21 linhas da grade one-hot pode ter 13 px.       */
+body {
+  --fonte-texto: "Space Grotesk", system-ui, sans-serif;
+  --fonte-mono: "JetBrains Mono", monospace;
+
+  --fs-grade: 13px;        /* SÓ a legenda das 21 linhas da grade one-hot */
+  --fs-fonte: 15px;        /* fontes (referências) e rodapé */
+  --fs-texto: 18px;        /* texto comum e botões: o mínimo */
+  --fs-painel: 20px;       /* título de painel */
+  --fs-medio: 24px;        /* textos de apoio maiores */
+  --fs-seq: 28px;          /* letras da sequência (telas 1 e 3) */
+  --fs-titulo: 34px;       /* título da tela */
+  --fs-numero: 44px;       /* números grandes secundários */
+  --fs-capa: 52px;         /* título do projeto (tela 1) */
+  --fs-letra-meio: 72px;   /* letra do resíduo do meio (tela 3) */
+  --fs-destaque: 80px;     /* número de destaque (Q3) */
+
+  --altura-botao: 44px;    /* botões com pelo menos 44 px de altura */
+  --linha: 2px;            /* espessura das bordas */
+  --raio: 10px;            /* cantos arredondados dos painéis */
+}
+
+/* ---------- 3. Página e "palco" 16:9 ----------
+   Tudo é desenhado num palco de 1280 × 720. O navegacao.js calcula
+   --escala para o palco ocupar a tela inteira sem deformar.        */
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+}
+body {
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: var(--fonte-texto);
+  font-size: var(--fs-texto);
+  line-height: 1.35;
+}
+#palco {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1280px;
+  height: 720px;
+  transform: translate(-50%, -50%) scale(var(--escala, 1));
+  overflow: hidden;
+}
+
+/* Cada tela ocupa o palco todo; só a tela "ativa" aparece. */
+.tela {
+  position: absolute;
+  inset: 0;
+  padding: 26px 48px 0;
+  box-sizing: border-box;
+  display: none;
+}
+.tela.ativa { display: block; }
+.tela *, .tela *::before, .tela *::after { box-sizing: border-box; }
+
+.titulo-tela {
+  margin: 0;
+  font-size: var(--fs-titulo);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* Números, sequências e rótulos técnicos usam a fonte mono. */
+.mono { font-family: var(--fonte-mono); }
+
+/* ---------- 4. Vistas: telas 4 e 5 têm duas, uma no lugar da outra ----------
+   O navegacao.js põe a classe "escondido" nos elementos com
+   data-passo="n" (aparece na vista n) e data-ate="m" (some depois da m).
+   Não há transição: a vista troca inteira, de uma vez. */
+.escondido { visibility: hidden; }
+/* Camadas: filhos empilhados no mesmo lugar (um substitui o outro). */
+.camadas { display: grid; }
+.camadas > * { grid-area: 1 / 1; }
+
+/* ---------- 5. Peças comuns ---------- */
+.painel {
+  background: var(--painel);
+  border: var(--linha) solid var(--borda);
+  border-radius: var(--raio);
+  padding: 14px 18px;
+}
+.titulo-painel {
+  margin: 0 0 10px;
+  font-size: var(--fs-painel);
+  font-weight: 700;
+}
+.secundario { color: var(--texto-sec); }
+
+/* Rodapé com a fonte (referência) da tela: 15 px, canto inferior esquerdo. */
+.fonte {
+  position: absolute;
+  left: 48px;
+  right: 48px;
+  bottom: 22px;
+  margin: 0;
+  font-size: var(--fs-fonte);
+  color: var(--texto-sec);
+}
+/* Fonte dentro de um cartão (não fica no rodapé). */
+.fonte-cartao {
+  margin: 8px 0 0;
+  font-size: var(--fs-fonte);
+  color: var(--texto-sec);
+}
+
+/* Botões, seletor e controle deslizante. */
+button, select {
+  min-height: var(--altura-botao);
+  padding: 0 16px;
+  font: inherit;
+  font-size: var(--fs-texto);
+  color: var(--texto);
+  background: var(--painel);
+  border: var(--linha) solid var(--borda);
+  border-radius: 8px;
+  cursor: pointer;
+}
+button:hover, select:hover { border-color: var(--texto-sec); }
+button:focus-visible, select:focus-visible, input:focus-visible {
+  outline: 3px solid var(--texto);
+  outline-offset: 2px;
+}
+option { background: var(--painel); color: var(--texto); }
+input[type="range"] {
+  height: var(--altura-botao);
+  margin: 0;
+  accent-color: var(--texto-sec);
+  cursor: pointer;
+}
+
+/* Cores da estrutura: as MESMAS em todas as telas e gráficos. */
+.est-H { background: var(--cor-h); color: var(--sobre-h); }
+.est-E { background: var(--cor-e); color: var(--sobre-e); }
+.est-C { background: var(--cor-c); color: var(--sobre-c); }
+
+/* Acerto e erro. */
+.acerto { background: var(--acerto-fundo); color: var(--acerto-texto); }
+.erro   { background: var(--erro-fundo);   color: var(--erro-texto); }
+
+/* Legenda H / E / C (quadradinho com a letra + nome). */
+.legenda { display: flex; gap: 22px; flex-wrap: wrap; align-items: center; }
+.legenda-item { display: flex; align-items: center; gap: 8px; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 6px;
+  border-radius: 6px;
+  font-family: var(--fonte-mono);
+  font-weight: 700;
+  font-size: var(--fs-texto);
+}

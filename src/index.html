@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PSSP — Predição de estrutura secundária de proteínas com rede neural</title>
+  <!-- Esqueleto da apresentação: sem lógica. Cada tela é preenchida pelo seu telaN.js.
+       As fontes do Google são pedidas pelo main.js (sem internet, ficam as do sistema). -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/telas.css">
+</head>
+<body>
+  <main id="palco">
+    <section class="tela" id="tela1" aria-label="Tela 1: O problema"></section>
+    <section class="tela" id="tela2" aria-label="Tela 2: Os dados"></section>
+    <section class="tela" id="tela3" aria-label="Tela 3: A técnica"></section>
+    <section class="tela" id="tela4" aria-label="Tela 4: Resultados e demo"></section>
+    <section class="tela" id="tela5" aria-label="Tela 5: Conclusão"></section>
+  </main>
+
+  <!-- A ordem importa: dados → rede → navegação → telas → main (que liga tudo). -->
+  <script src="js/dados.js"></script>
+  <script src="js/rede.js"></script>
+  <script src="js/navegacao.js"></script>
+  <script src="js/tela1.js"></script>
+  <script src="js/tela2.js"></script>
+  <script src="js/tela3.js"></script>
+  <script src="js/tela4.js"></script>
+  <script src="js/tela5.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
