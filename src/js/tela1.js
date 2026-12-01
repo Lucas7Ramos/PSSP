@@ -2,7 +2,9 @@
 // tela1.js — Tela 1: O problema. Aparece inteira, de uma vez:
 //   - título, nome, disciplina e professora;
 //   - as 60 primeiras letras da 1chd, coloridas pela estrutura real (H, E, C);
-//   - a legenda e a pergunta.
+//   - a legenda e a pergunta;
+//   - no canto superior direito, um modelo 3D ILUSTRATIVO de proteína,
+//     girando (proteina3d.js), com as mesmas cores H/E/C da sequência.
 // =====================================================================
 PSSP.telas.tela1 = {
   passos: 1,
@@ -19,6 +21,13 @@ PSSP.telas.tela1 = {
     }
 
     secao.innerHTML = `
+      <!-- Modelo 3D no canto superior direito. Não é a 1chd: é só ilustrativo,
+           por isso a legenda diz isso. As cores H/E/C são as mesmas da sequência. -->
+      <figure class="t1-modelo">
+        <canvas class="t1-proteina3d" aria-label="Modelo 3D ilustrativo de uma proteína, girando"></canvas>
+        <figcaption>Modelo ilustrativo</figcaption>
+      </figure>
+
       <div class="t1-capa">
         <p class="t1-sigla mono">PSSP · Biologia Computacional · VA2 2026-2</p>
         <h1 class="t1-titulo">Predição de estrutura secundária de proteínas com rede neural</h1>
@@ -52,5 +61,9 @@ PSSP.telas.tela1 = {
            target="_blank" rel="noopener">colab.research.google.com/drive/1KxA-g6Yb3V-1YHMY7DY5itxBTEw_1-CM</a>
       </p>
     `;
+
+    // Liga o modelo 3D. Ele só desenha quando a tela 1 está visível (não gasta CPU
+    // nas outras telas). Arrastar com o mouse gira o modelo; o clique não troca de tela.
+    PSSP.proteina3d(secao.querySelector(".t1-proteina3d"));
   },
 };
