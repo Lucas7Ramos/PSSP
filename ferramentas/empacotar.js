@@ -1,11 +1,11 @@
 // =====================================================================
-// empacotar.js — junta todo o src/ num arquivo só: dist/apresentacao.html
+// empacotar.js — junta todo o src/ num arquivo só: index.html (na raiz)
 //
 // Lê o src/index.html e troca:
 //   <link rel="stylesheet" href="css/base.css">  →  <style> ...o CSS... </style>
 //   <script src="js/rede.js"></script>          →  <script> ...o JS... </script>
 // O resultado abre com dois cliques, sem internet e sem os outros arquivos:
-// é ele que vai para o pen drive.
+// é ele que vai para o pen drive e é o que o GitHub Pages publica.
 //
 // Como rodar (na pasta do projeto):   node ferramentas/empacotar.js
 // =====================================================================
@@ -15,7 +15,7 @@ const path = require("path");
 
 const raiz = path.join(__dirname, "..");
 const src = path.join(raiz, "src");
-const saida = path.join(raiz, "dist", "apresentacao.html");
+const saida = path.join(raiz, "index.html"); // o GitHub Pages abre este arquivo
 
 // Aviso: se o JSON mudou depois do último gerar_dados.js, o dados.js está velho.
 const json = fs.statSync(path.join(raiz, "dados", "pssp_web.json"));
